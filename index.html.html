@@ -357,7 +357,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 <!-- Hero -->
 <div class="hero-banner">
   <div class="hero-overlay"></div>
-  <img src="file:///C|/Users/sinin/Downloads/豆包 (18).png" class="hero-image" alt="Hero">
+  <img src="file:///C|/Users/sinin/Downloads/豆包 (10).jpeg" class="hero-image" alt="Hero">
   <div class="hero-content">
     <div class="hero-text-box fade-in-up">
       <span class="hero-subtitle" data-i18n="hero.subtitle">高级定制制造</span>
@@ -514,7 +514,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 
-          <span data-i18n="info.hours">周一至周六 · 09:00 - 18:00 (GMT+8)</span>
+          <span data-i18n="info.hours">周一至周六 · 08:00 - 18:00 (GMT+8)</span>
         </li>
       </ul>
       <div class="trade-terms">
@@ -535,7 +535,8 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     <button class="close-modal" onclick="closeModal()">✕</button>
     
     <div class="modal-img-col">
-      <div class="main-img-box"><img id="mMainImg" src="" alt="Chair"></div>
+      <!-- 这里去掉了 src=""，防止 HTML 校验报错 -->
+      <div class="main-img-box"><img id="mMainImg" alt="Chair"></div>
       <div class="thumbnail-list" id="mThumbnails"></div>
     </div>
     
@@ -657,7 +658,7 @@ document.addEventListener('DOMContentLoaded', function() {
       "contact.tag": "询盘 / INQUIRY", "contact.title": "发送您的户型图<br>48 小时获取报价", "contact.desc": "附上户型图、CAD 文件或手绘草图，团队将回复深化图纸及 CIF/DDP 报价。",
       "form.name": "姓名", "form.email": "邮箱", "form.country": "国家/港口", "form.type": "项目类型", "form.typePlaceholder": "请选择", "form.typeHotel": "酒店项目", "form.typeRestaurant": "餐饮项目", "form.typeResidential": "住宅/别墅",
       "form.attachment": "附件 (户型图/CAD)", "form.uploadText": "点击或拖拽文件到此处上传", "form.browse": "浏览文件", "form.message": "留言", "form.messagePlaceholder": "请简述您的项目 —— 面积、风格、目标时间...", "form.submit": "发送询盘",
-      "info.title": "直接联系", "info.address": "中国佛山市顺德区马滘大道与禅西大道交叉口东80", "info.hours": "周一至周六 · 09:00 - 18:00 (GMT+8)", "info.terms": "支持的贸易条款",
+      "info.title": "直接联系", "info.address": "中国佛山市顺德区马滘大道与禅西大道交叉口东80米", "info.hours": "周一至周六 · 08:00 - 18:00 (GMT+8)", "info.terms": "支持的贸易条款",
       "modal.brand": "YOULIGE 高定系列", "modal.details": "匠心细节", "modal.dimensions": "尺寸与设计", "modal.dimDesc": "为现代生活完美定制比例。", "modal.ours": "我们的产品", "modal.others": "其他产品", "modal.ours1": "优质实木框架", "modal.ours2": "人体工学支撑", "modal.ours3": "防污面料", "modal.others1": "廉价刨花板", "modal.others2": "僵硬靠背", "modal.others3": "面料易起球", "modal.delivery": "全球免费送货。预计送达：", "modal.inStock": "现货，准备发货", "modal.qty": "数量: 1", "modal.addToCart": "加入购物车", "modal.buyNow": "立即购买",
       "cart.title": "购物车", "cart.subtotal": "小计", "cart.checkout": "去结算", "cart.empty": "您的购物车是空的。", "cart.remove": "移除", "cart.added": "已加入",
       "footer.copyright": "© 2025 YOULIGE 版权所有。",
@@ -684,7 +685,7 @@ document.addEventListener('DOMContentLoaded', function() {
       "contact.tag": "INQUIRY", "contact.title": "Send Your Floor Plan<br>Get a Quote in 48 Hours", "contact.desc": "Attach your floor plan, CAD files, or sketches. Our team will reply with detailed drawings and CIF/DDP pricing.",
       "form.name": "Name", "form.email": "Email", "form.country": "Country/Port", "form.type": "Project Type", "form.typePlaceholder": "Select", "form.typeHotel": "Hotel Project", "form.typeRestaurant": "Restaurant", "form.typeResidential": "Residential/Villa",
       "form.attachment": "Attachment (Plan/CAD)", "form.uploadText": "Click or drag files to upload", "form.browse": "Browse Files", "form.message": "Message", "form.messagePlaceholder": "Briefly describe your project — area, style, target date...", "form.submit": "Send Inquiry",
-      "info.title": "Direct Contact", "info.address": "80 East of the intersection of Majiao Ave and Chanxi Ave, Shunde District, Foshan, Guangdong, China", "info.hours": "Mon-Sat · 09:00 - 18:00 (GMT+8)", "info.terms": "Trade Terms Supported",
+      "info.title": "Direct Contact", "info.address": "80 meters East of the intersection of Majiao Ave and Chanxi Ave, Shunde District, Foshan, Guangdong, China", "info.hours": "Mon-Sat · 08:00 - 18:00 (GMT+8)", "info.terms": "Trade Terms Supported",
       "modal.brand": "YOULIGE COLLECTION", "modal.details": "Thoughtful Details", "modal.dimensions": "Dimensions & Design", "modal.dimDesc": "Perfectly proportioned for modern living.", "modal.ours": "Our Chair", "modal.others": "Others", "modal.ours1": "Premium solid wood", "modal.ours2": "Ergonomic support", "modal.ours3": "Stain-resistant", "modal.others1": "Particle board", "modal.others2": "Rigid back", "modal.others3": "Fabric pills", "modal.delivery": "Free global shipping. Estimated delivery:", "modal.inStock": "In Stock & Ready to Ship", "modal.qty": "Quantity: 1", "modal.addToCart": "Add to Cart", "modal.buyNow": "Buy It Now",
       "cart.title": "Shopping Cart", "cart.subtotal": "Subtotal", "cart.checkout": "Checkout", "cart.empty": "Your cart is empty.", "cart.remove": "Remove", "cart.added": "Added",
       "footer.copyright": "© 2025 YOULIGE. All Rights Reserved.",
@@ -1027,4 +1028,5 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </body>
 </html>
+
 
