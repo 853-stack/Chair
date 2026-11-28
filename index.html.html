@@ -4,9 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>YOULIGE · Premium Bespoke Furniture</title>
+<meta name="description" content="YOULIGE - Global B2B custom furniture manufacturer. Discover premium chairs and bespoke solutions for hotels, commercial spaces, and luxury villas.">
+<!-- Open Graph -->
+<meta property="og:title" content="YOULIGE · Premium Bespoke Furniture">
+<meta property="og:description" content="Bespoke Manufacturing · Global Export. Explore our curated collection of premium chairs.">
+<meta property="og:type" content="website">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
 <style>
 /* ============================================================
    TOKENS & RESET
@@ -22,6 +29,7 @@
   --font-serif: 'Playfair Display', serif;
   --max-width: 1440px;
   
+  /* 询盘区暗黑专色 */
   --dark-bg: #0A0A0A;
   --dark-surface: #141414;
   --dark-border: #2A2A2A;
@@ -52,27 +60,40 @@ img { max-width: 100%; display: block; }
 .btn-outline { background: transparent; border: 1px solid var(--ink-dark); color: var(--ink-dark); padding: 14px 24px; font-size: 13px; font-weight: 500; letter-spacing: 1px; width: 100%; transition: all 0.3s; text-align: center; }
 .btn-outline:hover { background: var(--ink-dark); color: #fff; }
 
-/* HEADER */
+/* ============================================================
+   HEADER & MOBILE NAV
+   ============================================================ */
 .header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 100; transition: box-shadow 0.3s; }
 .header:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
 .header-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 80px; }
-.logo { font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; color: var(--ink-dark); }
+.logo { font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; color: var(--ink-dark); z-index: 105; }
 .header-nav { display: flex; align-items: center; gap: 36px; font-size: 13px; font-weight: 500; letter-spacing: 1px; }
 .nav-link { transition: color 0.2s; color: var(--text-main); position: relative; padding-bottom: 4px; cursor: pointer;}
 .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--ink-dark); transition: width 0.3s; }
 .nav-link:hover::after { width: 100%; }
-.header-actions { display: flex; align-items: center; gap: 24px; }
+.header-actions { display: flex; align-items: center; gap: 24px; z-index: 105;}
 
 .lang-switch { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-light); }
 .lang-btn { cursor: pointer; transition: color 0.2s; font-weight: 400; }
 .lang-btn.active { color: var(--ink-dark); font-weight: 600; }
 
-.btn-quote { border: 1px solid var(--ink-dark); padding: 10px 20px; font-size: 12px; letter-spacing: 1px; transition: all 0.3s; color: var(--ink-dark); font-weight: 500; }
+.btn-quote { border: 1px solid var(--ink-dark); padding: 10px 20px; font-size: 12px; letter-spacing: 1px; transition: all 0.3s; color: var(--ink-dark); font-weight: 500; display: none; }
 .btn-quote:hover { background: var(--ink-dark); color: #fff; }
 .cart-icon { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .cart-count { position: absolute; top: -6px; right: -10px; background: var(--gold-accent); color: #fff; font-size: 10px; font-weight: 600; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: transform 0.2s; }
 
-/* HERO */
+/* 汉堡菜单按钮 */
+.mobile-menu-btn { display: none; font-size: 24px; cursor: pointer; color: var(--ink-dark); }
+
+/* 移动端侧滑菜单 */
+.mobile-nav { position: fixed; inset: 0; background: #fff; z-index: 99; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 30px; opacity: 0; visibility: hidden; transition: all 0.3s; }
+.mobile-nav.show { opacity: 1; visibility: visible; }
+.mobile-nav a { font-family: var(--font-serif); font-size: 24px; color: var(--ink-dark); }
+.mobile-nav .lang-switch { margin-top: 20px; font-size: 16px; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
 .hero-banner { width: 100%; height: 80vh; min-height: 600px; display: flex; align-items: center; position: relative; background: #F0EBE1; overflow: hidden; }
 .hero-image { position: absolute; top: 0; right: 0; width: 70%; height: 100%; object-fit: cover; object-position: center; }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(240,235,225,1) 40%, rgba(240,235,225,0) 100%); z-index: 1; }
@@ -84,7 +105,9 @@ img { max-width: 100%; display: block; }
 .hero-btn { display: inline-block; background: var(--ink-dark); color: #fff; padding: 18px 48px; font-size: 13px; letter-spacing: 2px; transition: all 0.3s; font-weight: 500;}
 .hero-btn:hover { background: var(--gold-accent); color: #000; }
 
-/* TOOLBAR & PRODUCT GRID */
+/* ============================================================
+   PRODUCT GRID
+   ============================================================ */
 .toolbar { max-width: var(--max-width); margin: 80px auto 30px; padding: 0 24px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border-light); padding-bottom: 20px; }
 .filter-pills { display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; }
 .pill { font-size: 14px; color: var(--text-light); padding-bottom: 20px; position: relative; white-space: nowrap; transition: color 0.2s; }
@@ -117,7 +140,9 @@ img { max-width: 100%; display: block; }
 .p-action { margin-top: 16px; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
 .p-card:hover .p-action { opacity: 1; transform: translateY(0); }
 
-/* PROJECTS */
+/* ============================================================
+   PROJECTS & PROCESS
+   ============================================================ */
 .projects-section { max-width: var(--max-width); margin: 120px auto; padding: 0 24px; }
 .section-header { text-align: center; margin-bottom: 60px; }
 .section-header h2 { font-family: var(--font-serif); font-size: 42px; font-weight: 400; color: var(--ink-dark); margin-bottom: 16px;}
@@ -131,7 +156,6 @@ img { max-width: 100%; display: block; }
 .project-tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; color: var(--gold-accent); }
 .project-title { font-family: var(--font-serif); font-size: 24px; font-weight: 400; }
 
-/* PROCESS */
 .process-section { background: #fff; padding: 120px 24px; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
 .process-container { max-width: var(--max-width); margin: 0 auto; }
 .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 60px; position: relative; }
@@ -142,7 +166,9 @@ img { max-width: 100%; display: block; }
 .step-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--ink-dark); }
 .step-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
 
-/* CONTACT */
+/* ============================================================
+   CONTACT (暗黑区 & 真实文件上传)
+   ============================================================ */
 .contact-section { background-color: var(--dark-bg); color: #fff; padding: 120px 24px; }
 .contact-container { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 100px; }
 .form-side .section-tag { font-size: 12px; letter-spacing: 3px; color: var(--gold-accent); text-transform: uppercase; margin-bottom: 20px; display: block; font-weight: 500;}
@@ -160,10 +186,14 @@ select.form-control { appearance: none; cursor: pointer; }
 select.form-control option { background: var(--dark-surface); color: #fff; }
 textarea.form-control { resize: vertical; min-height: 100px; }
 
-.upload-box { border: 1px dashed var(--dark-border); padding: 24px; text-align: center; cursor: pointer; transition: border-color 0.3s; }
+/* 真实上传框 */
+.upload-box { border: 1px dashed var(--dark-border); padding: 24px; text-align: center; cursor: pointer; transition: border-color 0.3s; position: relative; overflow: hidden; }
 .upload-box:hover { border-color: var(--gold-accent); }
-.upload-box p { margin: 0; font-size: 13px; color: #666; }
+.upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.upload-box p { margin: 0; font-size: 13px; color: #666; pointer-events: none; }
 .upload-box span { color: var(--gold-accent); text-decoration: underline; }
+.upload-box.file-selected { border-color: var(--gold-accent); background: rgba(201, 168, 106, 0.05); }
+.upload-box.file-selected p { color: var(--gold-accent); }
 
 .btn-submit { background: var(--gold-accent); color: #000; padding: 18px 40px; font-size: 14px; font-weight: 600; letter-spacing: 2px; border: none; cursor: pointer; transition: all 0.3s; width: max-content; margin-top: 16px; }
 .btn-submit:hover { background: var(--gold-hover); }
@@ -180,7 +210,9 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .term-tag { border: 1px solid var(--dark-border); padding: 8px 20px; font-size: 12px; letter-spacing: 1px; color: #888; transition: all 0.3s; }
 .term-tag:hover { border-color: var(--gold-accent); color: var(--gold-accent); }
 
-/* MODAL */
+/* ============================================================
+   MODAL & CART
+   ============================================================ */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
 .modal-overlay.show { display: flex; }
 .modal-content { background: #fff; width: 100%; max-width: 1300px; max-height: 92vh; overflow-y: auto; position: relative; display: grid; grid-template-columns: 1fr 1fr 360px; gap: 50px; padding: 60px; }
@@ -203,9 +235,16 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .feature-bullets { list-style: none; padding: 0; font-size: 14px; color: var(--text-main); }
 .feature-bullets li { position: relative; padding-left: 24px; margin-bottom: 14px; }
 .feature-bullets li::before { content: '✓'; position: absolute; left: 0; color: var(--gold-accent); font-weight: bold; }
+
+/* 尺寸占位图 */
 .dimension-box { background: #FAFAFA; padding: 24px; margin-top: 30px; border: 1px solid var(--border-light); }
 .dimension-box h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-.dimension-img { width: 100%; height: 180px; background: url('https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=400&q=80') center/contain no-repeat; opacity: 0.1; } 
+.dimension-placeholder { width: 100%; height: 160px; border-bottom: 1px dashed #ccc; position: relative; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 5px;}
+.dimension-placeholder::before { content: '↔ 55cm'; font-size: 11px; color: #999; }
+.dimension-placeholder::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -5px; height: 10px; border-left: 1px solid #ccc; border-right: 1px solid #ccc; }
+.dimension-side { position: absolute; right: -10px; top: 10%; bottom: 10%; border-right: 1px dashed #ccc; display: flex; align-items: center; }
+.dimension-side::after { content: '82cm ↕'; font-size: 11px; color: #999; transform: rotate(90deg); background: #FAFAFA; padding: 0 5px; position: absolute; right: -15px; }
+
 .compare-box { display: flex; gap: 16px; margin-top: 30px; }
 .compare-item { flex: 1; background: #FAFAFA; padding: 20px; border: 1px solid var(--border-light); }
 .compare-item.ours { border-color: var(--ink-dark); background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
@@ -215,6 +254,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .compare-item ul li { margin-bottom: 8px; }
 .compare-item ul li::before { content: '•'; margin-right: 6px; }
 .compare-item.ours ul li::before { content: '✓'; color: #2E7D32; font-weight: bold; }
+
 .modal-buy-col { border: 1px solid var(--border-light); padding: 30px; height: fit-content; position: sticky; top: 20px; }
 .buy-price { font-size: 28px; font-weight: 500; margin-bottom: 12px; }
 .buy-delivery { font-size: 13px; color: var(--text-light); margin-bottom: 24px; line-height: 1.6; }
@@ -223,13 +263,22 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .buy-qty { padding: 14px; border: 1px solid var(--border-light); width: 100%; margin-bottom: 24px; background: #fff; outline: none; cursor: pointer; }
 .buy-actions { display: flex; flex-direction: column; gap: 12px; }
 
-/* CART */
 .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 400px; background: #fff; z-index: 2001; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); display: flex; flex-direction: column; }
 .cart-drawer.show { transform: translateX(0); }
 .cart-drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s; backdrop-filter: blur(4px); }
 .cart-drawer-overlay.show { opacity: 1; visibility: visible; }
 
-/* FOOTER */
+/* Toast 成功提示 */
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink-dark); color: #fff; padding: 16px 32px; border-radius: 4px; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 3000; opacity: 0; visibility: hidden; transition: all 0.3s; display: flex; align-items: center; gap: 12px;}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+.toast svg { color: var(--gold-accent); }
+
+/* Back to Top */
+.back-to-top { position: fixed; bottom: 30px; right: 30px; width: 44px; height: 44px; background: #fff; border: 1px solid var(--border-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 900; opacity: 0; visibility: hidden; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); color: var(--ink-dark); }
+.back-to-top.show { opacity: 1; visibility: visible; }
+.back-to-top:hover { background: var(--ink-dark); color: #fff; }
+
+/* Footer */
 .footer { background: #050505; color: #666; padding: 60px 24px 40px; text-align: center; font-size: 13px; border-top: 1px solid var(--dark-border);}
 .footer-logo { font-family: var(--font-serif); font-size: 24px; color: #fff; letter-spacing: 2px; margin-bottom: 20px; }
 
@@ -245,6 +294,8 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 }
 @media (max-width: 768px) {
   .header-nav { display: none; }
+  .btn-quote { display: none; }
+  .mobile-menu-btn { display: block; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 10px;}
   .form-row { grid-template-columns: 1fr; }
   .hero-title { font-size: 38px; }
@@ -272,24 +323,41 @@ textarea.form-control { resize: vertical; min-height: 100px; }
       <a href="#contact" class="nav-link" data-i18n="nav.contact">联系我们</a>
     </div>
     <div class="header-actions">
-      <div class="lang-switch">
+      <div class="lang-switch" style="display: none;" id="desktop-lang">
         <span class="lang-btn active" onclick="setLanguage('zh')">中文</span>
         <span style="color:#ccc;">|</span>
         <span class="lang-btn" onclick="setLanguage('en')">EN</span>
       </div>
       <a href="#contact" class="btn-quote" data-i18n="nav.quote">获取报价</a>
+      
       <div class="cart-icon" onclick="toggleCart()">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
         <span class="cart-count" id="cartCount">0</span>
       </div>
+      
+      <!-- 移动端汉堡菜单图标 -->
+      <div class="mobile-menu-btn" onclick="toggleMobileNav()">☰</div>
     </div>
   </div>
 </header>
 
+<!-- 移动端全屏菜单 -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#productGrid" onclick="toggleMobileNav()" data-i18n="nav.products">产品中心</a>
+  <a href="#projects" onclick="toggleMobileNav()" data-i18n="nav.projects">项目案例</a>
+  <a href="#process" onclick="toggleMobileNav()" data-i18n="nav.process">合作流程</a>
+  <a href="#contact" onclick="toggleMobileNav()" data-i18n="nav.contact">联系我们</a>
+  <div class="lang-switch" style="display: flex; margin-top: 20px;">
+    <span class="lang-btn active" onclick="setLanguage('zh'); toggleMobileNav();">中文</span>
+    <span style="color:#ccc;">|</span>
+    <span class="lang-btn" onclick="setLanguage('en'); toggleMobileNav();">EN</span>
+  </div>
+</div>
+
 <!-- Hero -->
 <div class="hero-banner">
   <div class="hero-overlay"></div>
-  <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1600&q=80" class="hero-image" alt="Hero">
+  <img src="file:///C|/Users/sinin/Downloads/豆包 (18).png" class="hero-image" alt="Hero">
   <div class="hero-content">
     <div class="hero-text-box fade-in-up">
       <span class="hero-subtitle" data-i18n="hero.subtitle">高级定制制造</span>
@@ -391,7 +459,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
       <h2 data-i18n="contact.title">发送您的户型图<br>48 小时获取报价</h2>
       <p data-i18n="contact.desc">附上户型图、CAD 文件或手绘草图，团队将回复深化图纸及 CIF/DDP 报价。</p>
       
-      <form class="inquiry-form" onsubmit="event.preventDefault(); alert('Inquiry sent!');">
+      <form class="inquiry-form" id="inquiryForm" onsubmit="submitForm(event)">
         <div class="form-row">
           <div class="form-group">
             <label data-i18n="form.name">姓名</label>
@@ -419,8 +487,10 @@ textarea.form-control { resize: vertical; min-height: 100px; }
         </div>
         <div class="form-group">
           <label data-i18n="form.attachment">附件 (户型图/CAD)</label>
-          <div class="upload-box" onclick="alert('Demo: Open file selector')">
-            <p><span data-i18n="form.uploadText">点击或拖拽文件到此处上传</span> <span data-i18n="form.browse">浏览文件</span></p>
+          <!-- 真实上传组件 -->
+          <div class="upload-box" id="uploadBox">
+            <input type="file" id="fileInput" onchange="handleFileSelect(event)">
+            <p id="uploadText"><span data-i18n="form.uploadText">点击或拖拽文件到此处上传</span> <span data-i18n="form.browse">浏览文件</span></p>
           </div>
         </div>
         <div class="form-group">
@@ -440,7 +510,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 
-          <span data-i18n="info.address">中国佛山市顺德区马滘大道与禅西大道交叉口东80</span>
+          <span data-i18n="info.address">中国佛山市顺德区马滘大道与禅西大道交叉口东80米</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 
@@ -488,7 +558,9 @@ textarea.form-control { resize: vertical; min-height: 100px; }
       <div class="dimension-box">
         <h4 data-i18n="modal.dimensions">Dimensions & Design</h4>
         <p style="font-size: 12px; color: #888; margin-bottom: 12px;" data-i18n="modal.dimDesc">Perfectly proportioned for modern living.</p>
-        <div class="dimension-img"></div>
+        <div class="dimension-placeholder">
+          <div class="dimension-side"></div>
+        </div>
       </div>
 
       <div class="compare-box">
@@ -522,7 +594,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
       </select>
       <div class="buy-actions">
         <button class="btn-black" onclick="addToCartFromModal()" data-i18n="modal.addToCart">Add to Cart</button>
-        <button class="btn-outline" onclick="alert('Proceeding to Checkout...')" data-i18n="modal.buyNow">Buy It Now</button>
+        <button class="btn-outline" onclick="showToast(i18n[currentLang]['modal.buyNow'])" data-i18n="modal.buyNow">Buy It Now</button>
       </div>
     </div>
   </div>
@@ -540,8 +612,19 @@ textarea.form-control { resize: vertical; min-height: 100px; }
      <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 500; margin-bottom: 20px;">
        <span data-i18n="cart.subtotal">Subtotal</span><span id="cartTotal">$0.00</span>
      </div>
-     <button class="btn-black" data-i18n="cart.checkout">Checkout</button>
+     <button class="btn-black" onclick="showToast('Redirecting to Checkout...')" data-i18n="cart.checkout">Checkout</button>
   </div>
+</div>
+
+<!-- 成功 Toast 提示 -->
+<div class="toast" id="toast">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+  <span id="toastMsg">操作成功！</span>
+</div>
+
+<!-- 返回顶部 -->
+<div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </div>
 
 <!-- Footer -->
@@ -551,7 +634,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 </footer>
 
 <script>
-// 将所有 JS 包裹在 DOMContentLoaded 中，确保页面结构加载完毕后再执行，防止报错
 document.addEventListener('DOMContentLoaded', function() {
   
   const i18n = {
@@ -578,7 +660,9 @@ document.addEventListener('DOMContentLoaded', function() {
       "info.title": "直接联系", "info.address": "中国佛山市顺德区马滘大道与禅西大道交叉口东80", "info.hours": "周一至周六 · 09:00 - 18:00 (GMT+8)", "info.terms": "支持的贸易条款",
       "modal.brand": "YOULIGE 高定系列", "modal.details": "匠心细节", "modal.dimensions": "尺寸与设计", "modal.dimDesc": "为现代生活完美定制比例。", "modal.ours": "我们的产品", "modal.others": "其他产品", "modal.ours1": "优质实木框架", "modal.ours2": "人体工学支撑", "modal.ours3": "防污面料", "modal.others1": "廉价刨花板", "modal.others2": "僵硬靠背", "modal.others3": "面料易起球", "modal.delivery": "全球免费送货。预计送达：", "modal.inStock": "现货，准备发货", "modal.qty": "数量: 1", "modal.addToCart": "加入购物车", "modal.buyNow": "立即购买",
       "cart.title": "购物车", "cart.subtotal": "小计", "cart.checkout": "去结算", "cart.empty": "您的购物车是空的。", "cart.remove": "移除", "cart.added": "已加入",
-      "footer.copyright": "© 2025 YOULIGE 版权所有。"
+      "footer.copyright": "© 2025 YOULIGE 版权所有。",
+      "msg.submitSuccess": "询盘发送成功！我们将尽快与您联系。",
+      "msg.fileSelected": "已选择文件: "
     },
     en: {
       "nav.products": "Products", "nav.projects": "Projects", "nav.process": "Process", "nav.contact": "Contact", "nav.quote": "Get Quote",
@@ -603,7 +687,9 @@ document.addEventListener('DOMContentLoaded', function() {
       "info.title": "Direct Contact", "info.address": "80 East of the intersection of Majiao Ave and Chanxi Ave, Shunde District, Foshan, Guangdong, China", "info.hours": "Mon-Sat · 09:00 - 18:00 (GMT+8)", "info.terms": "Trade Terms Supported",
       "modal.brand": "YOULIGE COLLECTION", "modal.details": "Thoughtful Details", "modal.dimensions": "Dimensions & Design", "modal.dimDesc": "Perfectly proportioned for modern living.", "modal.ours": "Our Chair", "modal.others": "Others", "modal.ours1": "Premium solid wood", "modal.ours2": "Ergonomic support", "modal.ours3": "Stain-resistant", "modal.others1": "Particle board", "modal.others2": "Rigid back", "modal.others3": "Fabric pills", "modal.delivery": "Free global shipping. Estimated delivery:", "modal.inStock": "In Stock & Ready to Ship", "modal.qty": "Quantity: 1", "modal.addToCart": "Add to Cart", "modal.buyNow": "Buy It Now",
       "cart.title": "Shopping Cart", "cart.subtotal": "Subtotal", "cart.checkout": "Checkout", "cart.empty": "Your cart is empty.", "cart.remove": "Remove", "cart.added": "Added",
-      "footer.copyright": "© 2025 YOULIGE. All Rights Reserved."
+      "footer.copyright": "© 2025 YOULIGE. All Rights Reserved.",
+      "msg.submitSuccess": "Inquiry sent successfully! We will contact you soon.",
+      "msg.fileSelected": "Selected file: "
     }
   };
 
@@ -672,6 +758,7 @@ document.addEventListener('DOMContentLoaded', function() {
   let currentProduct = null;
   let currentFilter = 'all';
 
+  // 语言切换
   window.setLanguage = function(lang) {
     currentLang = lang;
     localStorage.setItem('youlige_lang', lang);
@@ -692,6 +779,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (i18n[lang][key]) el.placeholder = i18n[lang][key];
     });
 
+    // 更新所有的语言按钮状态
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.remove('active');
       if (btn.textContent.toLowerCase().includes(lang === 'zh' ? '中' : 'en')) {
@@ -703,6 +791,14 @@ document.addEventListener('DOMContentLoaded', function() {
     updateCartUI();
   };
 
+  // 移动端菜单
+  window.toggleMobileNav = function() {
+    const nav = document.getElementById('mobileNav');
+    nav.classList.toggle('show');
+    document.body.style.overflow = nav.classList.contains('show') ? 'hidden' : '';
+  };
+
+  // 商品渲染
   window.renderProducts = function() {
     const grid = document.getElementById('productGridContainer');
     let filtered = currentFilter === 'all' ? chairsData : chairsData.filter(c => c.cat === currentFilter);
@@ -804,6 +900,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.style.overflow = '';
   };
 
+  // 购物车逻辑
   window.toggleCart = function() {
     document.getElementById('cartDrawer').classList.toggle('show');
     document.getElementById('cartOverlay').classList.toggle('show');
@@ -821,6 +918,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const countEl = document.getElementById('cartCount');
     countEl.style.transform = 'scale(1.4)';
     setTimeout(() => countEl.style.transform = 'scale(1)', 200);
+    showToast(i18n[currentLang]['cart.added']);
   };
 
   window.addToCartFromModal = function() {
@@ -869,6 +967,41 @@ document.addEventListener('DOMContentLoaded', function() {
     updateCartUI();
   };
 
+  // 真实文件上传逻辑
+  window.handleFileSelect = function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const uploadBox = document.getElementById('uploadBox');
+      const uploadText = document.getElementById('uploadText');
+      uploadBox.classList.add('file-selected');
+      uploadText.innerHTML = `${i18n[currentLang]['msg.fileSelected']} <b>${file.name}</b>`;
+    }
+  };
+
+  // 表单提交逻辑
+  window.submitForm = function(event) {
+    event.preventDefault();
+    showToast(i18n[currentLang]['msg.submitSuccess']);
+    event.target.reset();
+    
+    // 重置上传框状态
+    const uploadBox = document.getElementById('uploadBox');
+    const uploadText = document.getElementById('uploadText');
+    uploadBox.classList.remove('file-selected');
+    uploadText.innerHTML = `<span data-i18n="form.uploadText">${i18n[currentLang]['form.uploadText']}</span> <span data-i18n="form.browse">${i18n[currentLang]['form.browse']}</span>`;
+  };
+
+  // 全局提示 Toast
+  window.showToast = function(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  };
+
+  // 滚动动画
   function observeAnimations() {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -878,7 +1011,17 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
   }
 
-  // 启动初始化
+  // 监听滚动，控制返回顶部按钮
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backToTop');
+    if (window.scrollY > 300) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+
+  // 初始化
   setLanguage(currentLang);
 });
 </script>
