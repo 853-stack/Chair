@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>YOULIGE · Premium Bespoke Furniture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS & RESET
+   ============================================================ */
+:root{
+  --bg-body: #FAFAFA;
+  --bg-white: #FFFFFF;
+  --ink-dark: #1A1A1A;
+  --text-main: #333333;
+  --text-light: #888888;
+  --border-light: #EAEAEA;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --max-width: 1440px;
+  
+  /* 询盘区暗黑专色 */
+  --dark-bg: #0A0A0A;
+  --dark-surface: #141414;
+  --dark-border: #2A2A2A;
+  --gold-accent: #C9A86A; 
+  --gold-hover: #B89758;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: inherit; background: none; }
+img { max-width: 100%; display: block; }
+
+/* 通用按钮 & 动画 */
+.fade-in-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+.btn-black { background: var(--ink-dark); color: #fff; padding: 16px 24px; font-size: 13px; font-weight: 500; letter-spacing: 1px; width: 100%; transition: background 0.3s; text-align: center; }
+.btn-black:hover { background: #333; }
+.btn-outline { background: transparent; border: 1px solid var(--ink-dark); color: var(--ink-dark); padding: 14px 24px; font-size: 13px; font-weight: 500; letter-spacing: 1px; width: 100%; transition: all 0.3s; text-align: center; }
+.btn-outline:hover { background: var(--ink-dark); color: #fff; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 100; transition: box-shadow 0.3s; }
+.header:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+.header-inner { max-width: var(--max-width); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 80px; }
+.logo { font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; color: var(--ink-dark); }
+.header-nav { display: flex; align-items: center; gap: 36px; font-size: 13px; font-weight: 500; letter-spacing: 1px; }
+.nav-link { transition: color 0.2s; color: var(--text-main); position: relative; padding-bottom: 4px; cursor: pointer;}
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--ink-dark); transition: width 0.3s; }
+.nav-link:hover::after { width: 100%; }
+.header-actions { display: flex; align-items: center; gap: 24px; }
+
+/* 语言切换 */
+.lang-switch { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-light); }
+.lang-btn { cursor: pointer; transition: color 0.2s; font-weight: 400; }
+.lang-btn.active { color: var(--ink-dark); font-weight: 600; }
+
+.btn-quote { border: 1px solid var(--ink-dark); padding: 10px 20px; font-size: 12px; letter-spacing: 1px; transition: all 0.3s; color: var(--ink-dark); font-weight: 500; }
+.btn-quote:hover { background: var(--ink-dark); color: #fff; }
+.cart-icon { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.cart-count { position: absolute; top: -6px; right: -10px; background: var(--gold-accent); color: #fff; font-size: 10px; font-weight: 600; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: transform 0.2s; }
+
+/* ============================================================
+   HERO BANNER
+   ============================================================ */
+.hero-banner { width: 100%; height: 80vh; min-height: 600px; display: flex; align-items: center; position: relative; background: #F0EBE1; overflow: hidden; }
+.hero-image { position: absolute; top: 0; right: 0; width: 70%; height: 100%; object-fit: cover; object-position: center; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(240,235,225,1) 40%, rgba(240,235,225,0) 100%); z-index: 1; }
+.hero-content { position: relative; z-index: 2; max-width: var(--max-width); margin: 0 auto; width: 100%; padding: 0 24px; }
+.hero-text-box { max-width: 480px; }
+.hero-subtitle { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); margin-bottom: 20px; display: block; font-weight: 500;}
+.hero-title { font-family: var(--font-serif); font-size: 56px; line-height: 1.1; font-weight: 400; margin-bottom: 24px; color: var(--ink-dark); }
+.hero-desc { color: #555; margin-bottom: 40px; font-size: 15px; line-height: 1.8; }
+.hero-btn { display: inline-block; background: var(--ink-dark); color: #fff; padding: 18px 48px; font-size: 13px; letter-spacing: 2px; transition: all 0.3s; font-weight: 500;}
+.hero-btn:hover { background: var(--gold-accent); color: #000; }
+
+/* ============================================================
+   TOOLBAR & PRODUCT GRID
+   ============================================================ */
+.toolbar { max-width: var(--max-width); margin: 80px auto 30px; padding: 0 24px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border-light); padding-bottom: 20px; }
+.filter-pills { display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; }
+.pill { font-size: 14px; color: var(--text-light); padding-bottom: 20px; position: relative; white-space: nowrap; transition: color 0.2s; }
+.pill.active { color: var(--ink-dark); font-weight: 500; }
+.pill.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--ink-dark); }
+.sort-dropdown { padding: 8px 12px; border: none; background: transparent; font-size: 13px; outline: none; cursor: pointer; color: var(--text-main); font-weight: 500;}
+
+.product-section { max-width: var(--max-width); margin: 0 auto 100px; padding: 0 24px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 60px 30px; }
+.p-card { background: transparent; display: flex; flex-direction: column; position: relative; cursor: pointer; }
+.p-image-box { width: 100%; aspect-ratio: 4/5; background: #F5F5F5; margin-bottom: 24px; overflow: hidden; position: relative; }
+.p-image-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease, opacity 0.4s ease; mix-blend-mode: multiply; position: absolute; top: 0; left: 0; }
+.p-image-box img.primary { opacity: 1; z-index: 1; }
+.p-image-box img.secondary { opacity: 0; z-index: 2; }
+.p-card:hover .p-image-box img.primary { opacity: 0; }
+.p-card:hover .p-image-box img.secondary { opacity: 1; }
+.p-card:hover .p-image-box img { transform: scale(1.04); }
+.badge { position: absolute; top: 16px; left: 16px; background: #fff; color: var(--ink-dark); font-size: 10px; padding: 6px 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; z-index: 3; }
+
+.swatches { display: flex; gap: 8px; margin-bottom: 12px; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); cursor: pointer; transition: transform 0.2s; }
+.swatch:hover { transform: scale(1.2); }
+
+.rating-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.stars { color: var(--gold-accent); font-size: 12px; letter-spacing: 2px; }
+.rating-num { color: var(--text-light); font-size: 12px; }
+.p-title { font-family: var(--font-serif); font-size: 20px; font-weight: 400; margin-bottom: 8px; color: var(--ink-dark); }
+.p-price { font-size: 16px; font-weight: 500; color: var(--ink-dark); display: flex; align-items: center; gap: 12px;}
+.orig-price { text-decoration: line-through; color: var(--text-light); font-size: 14px; font-weight: 400;}
+.p-action { margin-top: 16px; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+.p-card:hover .p-action { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   暗黑系询盘区
+   ============================================================ */
+.contact-section { background-color: var(--dark-bg); color: #fff; padding: 120px 24px; }
+.contact-container { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 100px; }
+.form-side .section-tag { font-size: 12px; letter-spacing: 3px; color: var(--gold-accent); text-transform: uppercase; margin-bottom: 20px; display: block; font-weight: 500;}
+.form-side h2 { font-family: var(--font-serif); font-size: 48px; line-height: 1.15; font-weight: 400; margin-bottom: 24px; }
+.form-side p { font-size: 15px; color: #999; margin-bottom: 56px; max-width: 90%; line-height: 1.8; }
+
+.inquiry-form { display: flex; flex-direction: column; gap: 36px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.form-group { display: flex; flex-direction: column; gap: 10px; }
+.form-group label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+.form-control { background: transparent; border: none; border-bottom: 1px solid var(--dark-border); color: #fff; padding: 12px 0; font-size: 15px; outline: none; transition: border-color 0.3s; font-family: var(--font-sans); }
+.form-control::placeholder { color: #444; }
+.form-control:focus { border-bottom-color: var(--gold-accent); }
+select.form-control { appearance: none; cursor: pointer; }
+select.form-control option { background: var(--dark-surface); color: #fff; }
+textarea.form-control { resize: vertical; min-height: 100px; }
+
+.upload-box { border: 1px dashed var(--dark-border); padding: 24px; text-align: center; cursor: pointer; transition: border-color 0.3s; }
+.upload-box:hover { border-color: var(--gold-accent); }
+.upload-box p { margin: 0; font-size: 13px; color: #666; }
+.upload-box span { color: var(--gold-accent); text-decoration: underline; }
+
+.btn-submit { background: var(--gold-accent); color: #000; padding: 18px 40px; font-size: 14px; font-weight: 600; letter-spacing: 2px; border: none; cursor: pointer; transition: all 0.3s; width: max-content; margin-top: 16px; }
+.btn-submit:hover { background: var(--gold-hover); }
+
+/* 右侧联系信息（已优化排版） */
+.info-side { padding-left: 60px; border-left: 1px solid var(--dark-border); }
+.info-side h3 { font-size: 20px; font-weight: 500; margin-bottom: 30px; letter-spacing: 1px; }
+.contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 50px; }
+.contact-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: #ddd; line-height: 1.5; }
+.contact-list svg { width: 18px; height: 18px; color: var(--gold-accent); flex-shrink: 0; margin-top: 4px; }
+
+.trade-terms { margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--dark-border); }
+.trade-terms span { font-size: 12px; color: #666; display: block; margin-bottom: 20px; letter-spacing: 1px;}
+.term-tags { display: flex; gap: 16px; }
+.term-tag { border: 1px solid var(--dark-border); padding: 8px 20px; font-size: 12px; letter-spacing: 1px; color: #888; transition: all 0.3s; }
+.term-tag:hover { border-color: var(--gold-accent); color: var(--gold-accent); }
+
+/* ============================================================
+   MODAL (高定详情页)
+   ============================================================ */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
+.modal-overlay.show { display: flex; }
+.modal-content { background: #fff; width: 100%; max-width: 1300px; max-height: 92vh; overflow-y: auto; position: relative; display: grid; grid-template-columns: 1fr 1fr 360px; gap: 50px; padding: 60px; }
+.close-modal { position: absolute; top: 24px; right: 30px; font-size: 28px; color: var(--text-light); cursor: pointer; transition: color 0.2s; z-index: 10;}
+.close-modal:hover { color: var(--ink-dark); }
+
+.modal-img-col { display: flex; flex-direction: column; gap: 20px; }
+.main-img-box { width: 100%; aspect-ratio: 4/5; background: #F5F5F5; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.main-img-box img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.thumbnail-list { display: flex; gap: 12px; overflow-x: auto; }
+.thumbnail-list img { width: 80px; height: 100px; object-fit: cover; background: #F5F5F5; cursor: pointer; border: 2px solid transparent; opacity: 0.6; transition: all 0.2s; }
+.thumbnail-list img.active, .thumbnail-list img:hover { opacity: 1; border-color: var(--ink-dark); }
+
+.modal-info-col { display: flex; flex-direction: column; }
+.modal-brand { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 12px; }
+.modal-title { font-family: var(--font-serif); font-size: 36px; line-height: 1.2; font-weight: 400; margin-bottom: 16px; color: var(--ink-dark); }
+.modal-rating { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 24px; }
+.modal-price-box { display: flex; align-items: flex-end; margin-bottom: 30px; }
+.modal-price-box .price { font-size: 28px; font-weight: 500; }
+.modal-price-box .original { font-size: 16px; text-decoration: line-through; color: var(--text-light); margin-left: 12px; margin-bottom: 4px; }
+
+.divider { height: 1px; background: var(--border-light); margin: 30px 0; }
+.feature-bullets { list-style: none; padding: 0; font-size: 14px; color: var(--text-main); }
+.feature-bullets li { position: relative; padding-left: 24px; margin-bottom: 14px; }
+.feature-bullets li::before { content: '✓'; position: absolute; left: 0; color: var(--gold-accent); font-weight: bold; }
+
+.dimension-box { background: #FAFAFA; padding: 24px; margin-top: 30px; border: 1px solid var(--border-light); }
+.dimension-box h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.dimension-img { width: 100%; height: 180px; background: url('https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=400&q=80') center/contain no-repeat; opacity: 0.1; } 
+
+.compare-box { display: flex; gap: 16px; margin-top: 30px; }
+.compare-item { flex: 1; background: #FAFAFA; padding: 20px; border: 1px solid var(--border-light); }
+.compare-item.ours { border-color: var(--ink-dark); background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.compare-item h5 { font-size: 12px; margin-bottom: 12px; color: var(--text-light); text-transform: uppercase; text-align: center;}
+.compare-item ul { list-style: none; padding: 0; font-size: 12px; color: var(--text-light); }
+.compare-item.ours ul { color: var(--text-main); }
+.compare-item ul li { margin-bottom: 8px; }
+.compare-item ul li::before { content: '•'; margin-right: 6px; }
+.compare-item.ours ul li::before { content: '✓'; color: #2E7D32; font-weight: bold; }
+
+.modal-buy-col { border: 1px solid var(--border-light); padding: 30px; height: fit-content; position: sticky; top: 20px; }
+.buy-price { font-size: 28px; font-weight: 500; margin-bottom: 12px; }
+.buy-delivery { font-size: 13px; color: var(--text-light); margin-bottom: 24px; line-height: 1.6; }
+.buy-stock { font-size: 13px; color: #2E7D32; margin-bottom: 24px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.buy-stock::before { content: ''; display: block; width: 8px; height: 8px; background: #2E7D32; border-radius: 50%; }
+.buy-qty { padding: 14px; border: 1px solid var(--border-light); width: 100%; margin-bottom: 24px; background: #fff; outline: none; cursor: pointer; }
+.buy-actions { display: flex; flex-direction: column; gap: 12px; }
+
+/* 购物车 */
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 400px; background: #fff; z-index: 2001; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); display: flex; flex-direction: column; }
+.cart-drawer.show { transform: translateX(0); }
+.cart-drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s; backdrop-filter: blur(4px); }
+.cart-drawer-overlay.show { opacity: 1; visibility: visible; }
+
+/* Footer */
+.footer { background: #050505; color: #666; padding: 60px 24px 40px; text-align: center; font-size: 13px; border-top: 1px solid var(--dark-border);}
+.footer-logo { font-family: var(--font-serif); font-size: 24px; color: #fff; letter-spacing: 2px; margin-bottom: 20px; }
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .modal-content { grid-template-columns: 1fr; padding: 40px 20px; gap: 30px; }
+  .contact-container { grid-template-columns: 1fr; gap: 60px; }
+  .info-side { padding-left: 0; border-left: none; border-top: 1px solid var(--dark-border); padding-top: 40px; }
+  .hero-overlay { background: linear-gradient(90deg, rgba(240,235,225,0.9) 30%, rgba(240,235,225,0) 100%); }
+}
+@media (max-width: 768px) {
+  .header-nav { display: none; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 10px;}
+  .form-row { grid-template-columns: 1fr; }
+  .hero-title { font-size: 38px; }
+  .hero-image { width: 100%; opacity: 0.2; }
+  .hero-text-box { margin: 0 auto; text-align: center; }
+  .p-action { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      YOULIGE
+    </a>
+    <div class="header-nav">
+      <a href="#productGrid" class="nav-link" data-i18n="nav.products">产品中心</a>
+      <a href="#productGrid" class="nav-link" data-i18n="nav.projects">项目案例</a>
+      <a href="#contact" class="nav-link" data-i18n="nav.process">合作流程</a>
+      <a href="#contact" class="nav-link" data-i18n="nav.contact">联系我们</a>
+    </div>
+    <div class="header-actions">
+      <div class="lang-switch">
+        <span class="lang-btn active" onclick="setLanguage('zh')">中文</span>
+        <span style="color:#ccc;">|</span>
+        <span class="lang-btn" onclick="setLanguage('en')">EN</span>
+      </div>
+      <a href="#contact" class="btn-quote" data-i18n="nav.quote">获取报价</a>
+      <div class="cart-icon" onclick="toggleCart()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero-banner">
+  <div class="hero-overlay"></div>
+  <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1600&q=80" class="hero-image" alt="Hero">
+  <div class="hero-content">
+    <div class="hero-text-box fade-in-up">
+      <span class="hero-subtitle" data-i18n="hero.subtitle">高级定制制造</span>
+      <h1 class="hero-title" data-i18n="hero.title">为现代空间铸就经典设计</h1>
+      <p class="hero-desc" data-i18n="hero.desc">探索我们精心挑选的高端座椅系列。采用卓越材料制成，适用于全球住宅和商业空间。</p>
+      <a href="#productGrid" class="hero-btn" data-i18n="hero.btn">探索高定系列</a>
+    </div>
+  </div>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar" id="productGrid">
+  <div class="filter-pills">
+    <button class="pill active" data-filter="all" data-i18n="filter.all">全部产品</button>
+    <button class="pill" data-filter="dining" data-i18n="filter.dining">餐椅</button>
+    <button class="pill" data-filter="lounge" data-i18n="filter.lounge">休闲椅</button>
+    <button class="pill" data-filter="office" data-i18n="filter.office">办公椅</button>
+  </div>
+  <select class="sort-dropdown" id="sortSelect" onchange="sortProducts()">
+    <option value="featured" data-i18n="sort.featured">推荐排序</option>
+    <option value="price-asc" data-i18n="sort.priceAsc">价格：由低到高</option>
+    <option value="price-desc" data-i18n="sort.priceDesc">价格：由高到低</option>
+  </select>
+</div>
+
+<!-- Products -->
+<section class="product-section">
+  <div class="product-grid" id="productGridContainer"></div>
+</section>
+
+<!-- Contact (深色) -->
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+    <div class="form-side fade-in-up">
+      <span class="section-tag" data-i18n="contact.tag">询盘 / INQUIRY</span>
+      <h2 data-i18n="contact.title">发送您的户型图<br>48 小时获取报价</h2>
+      <p data-i18n="contact.desc">附上户型图、CAD 文件或手绘草图，团队将回复深化图纸及 CIF/DDP 报价。</p>
+      
+      <form class="inquiry-form" onsubmit="event.preventDefault(); alert('Inquiry sent!');">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="form.name">姓名</label>
+            <input type="text" class="form-control" placeholder="John Smith" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form.email">邮箱</label>
+            <input type="email" class="form-control" placeholder="john@company.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="form.country">国家/港口</label>
+            <input type="text" class="form-control" placeholder="US / Los Angeles">
+          </div>
+          <div class="form-group">
+            <label data-i18n="form.type">项目类型</label>
+            <select class="form-control">
+              <option value="" disabled selected data-i18n="form.typePlaceholder">请选择</option>
+              <option value="hotel" data-i18n="form.typeHotel">酒店项目</option>
+              <option value="restaurant" data-i18n="form.typeRestaurant">餐饮项目</option>
+              <option value="residential" data-i18n="form.typeResidential">住宅/别墅</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="form.attachment">附件 (户型图/CAD)</label>
+          <div class="upload-box" onclick="alert('Demo: Open file selector')">
+            <p><span data-i18n="form.uploadText">点击或拖拽文件到此处上传</span> <span data-i18n="form.browse">浏览文件</span></p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="form.message">留言</label>
+          <textarea class="form-control" placeholder="请简述您的项目 —— 面积、风格、目标时间..." data-i18n-placeholder="form.messagePlaceholder"></textarea>
+        </div>
+        <button type="submit" class="btn-submit" data-i18n="form.submit">发送询盘</button>
+      </form>
+    </div>
+
+    <div class="info-side fade-in-up">
+      <h3 data-i18n="info.title">直接联系</h3>
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> 
+          sining853@gmail.com
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> 
+          <span data-i18n="info.address">中国佛山市顺德区马滘大道与禅西大道交叉口东80</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 
+          <span data-i18n="info.hours">周一至周六 · 09:00 - 18:00 (GMT+8)</span>
+        </li>
+      </ul>
+      <div class="trade-terms">
+        <span data-i18n="info.terms">支持的贸易条款</span>
+        <div class="term-tags">
+          <div class="term-tag">CIF</div>
+          <div class="term-tag">DDP</div>
+          <div class="term-tag">FOB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 弹窗 -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeModal()">✕</button>
+    
+    <div class="modal-img-col">
+      <div class="main-img-box"><img id="mMainImg" src="" alt="Chair"></div>
+      <div class="thumbnail-list" id="mThumbnails"></div>
+    </div>
+    
+    <div class="modal-info-col">
+      <div class="modal-brand" data-i18n="modal.brand">YOULIGE COLLECTION</div>
+      <h1 class="modal-title" id="mTitle"></h1>
+      <div class="modal-rating">
+        <div class="stars">★★★★★</div>
+        <span id="mReviews" style="color: var(--text-light);">4.8 out of 5</span>
+      </div>
+      <div class="modal-price-box">
+        <span class="price" id="mPrice">$299.00</span>
+        <span class="original" id="mOrigPrice" style="display:none;">$350.00</span>
+      </div>
+      
+      <div class="divider"></div>
+      <h3 style="font-size: 13px; font-weight: 600; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase;" data-i18n="modal.details">Thoughtful Details</h3>
+      <ul class="feature-bullets" id="mFeatures"></ul>
+      
+      <div class="dimension-box">
+        <h4 data-i18n="modal.dimensions">Dimensions & Design</h4>
+        <p style="font-size: 12px; color: #888; margin-bottom: 12px;" data-i18n="modal.dimDesc">Perfectly proportioned for modern living.</p>
+        <div class="dimension-img"></div>
+      </div>
+
+      <div class="compare-box">
+        <div class="compare-item ours">
+          <h5 data-i18n="modal.ours">Ours</h5>
+          <ul>
+            <li data-i18n="modal.ours1">Premium solid wood</li>
+            <li data-i18n="modal.ours2">Ergonomic support</li>
+            <li data-i18n="modal.ours3">Stain-resistant</li>
+          </ul>
+        </div>
+        <div class="compare-item">
+          <h5 data-i18n="modal.others">Others</h5>
+          <ul>
+            <li data-i18n="modal.others1">Particle board</li>
+            <li data-i18n="modal.others2">Rigid back</li>
+            <li data-i18n="modal.others3">Fabric pills</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal-buy-col">
+      <div class="buy-price" id="buyPrice">$299.00</div>
+      <div class="buy-delivery"><span data-i18n="modal.delivery">Free global shipping. Estimated delivery:</span> <b id="mDeliveryDate">Nov 15 - 20</b>.</div>
+      <div class="buy-stock" data-i18n="modal.inStock">In Stock & Ready to Ship</div>
+      <select class="buy-qty" id="buyQty">
+        <option value="1" data-i18n="modal.qty">Quantity: 1</option>
+        <option value="10">Quantity: 10</option>
+        <option value="50">Quantity: 50</option>
+      </select>
+      <div class="buy-actions">
+        <button class="btn-black" onclick="addToCartFromModal()" data-i18n="modal.addToCart">Add to Cart</button>
+        <button class="btn-outline" onclick="alert('Proceeding to Checkout...')" data-i18n="modal.buyNow">Buy It Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 购物车 -->
+<div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div style="padding: 24px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="font-family: var(--font-serif); font-size: 20px;" data-i18n="cart.title">Shopping Cart</h2>
+    <button onclick="toggleCart()" style="font-size: 24px;">✕</button>
+  </div>
+  <div id="cartItems" style="flex:1; padding: 24px; overflow-y:auto;"></div>
+  <div style="padding: 24px; border-top: 1px solid #eee;" id="cartFooter">
+     <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 500; margin-bottom: 20px;">
+       <span data-i18n="cart.subtotal">Subtotal</span><span id="cartTotal">$0.00</span>
+     </div>
+     <button class="btn-black" data-i18n="cart.checkout">Checkout</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">YOULIGE</div>
+  <div data-i18n="footer.copyright">© 2025 YOULIGE. All Rights Reserved.</div>
+</footer>
+
+<script>
+/* ============================================================
+   1. 国际化字典 (i18n)
+   ============================================================ */
+const i18n = {
+  zh: {
+    "nav.products": "产品中心", "nav.projects": "项目案例", "nav.process": "合作流程", "nav.contact": "联系我们", "nav.quote": "获取报价",
+    "hero.subtitle": "高级定制制造", "hero.title": "为现代空间铸就经典设计", "hero.desc": "探索我们精心挑选的高端座椅系列。采用卓越材料制成，适用于全球住宅和商业空间。", "hero.btn": "探索高定系列",
+    "filter.all": "全部产品", "filter.dining": "餐椅", "filter.lounge": "休闲椅", "filter.office": "办公椅",
+    "sort.featured": "推荐排序", "sort.priceAsc": "价格：由低到高", "sort.priceDesc": "价格：由高到低",
+    "contact.tag": "询盘 / INQUIRY", "contact.title": "发送您的户型图<br>48 小时获取报价", "contact.desc": "附上户型图、CAD 文件或手绘草图，团队将回复深化图纸及 CIF/DDP 报价。",
+    "form.name": "姓名", "form.email": "邮箱", "form.country": "国家/港口", "form.type": "项目类型", "form.typePlaceholder": "请选择", "form.typeHotel": "酒店项目", "form.typeRestaurant": "餐饮项目", "form.typeResidential": "住宅/别墅",
+    "form.attachment": "附件 (户型图/CAD)", "form.uploadText": "点击或拖拽文件到此处上传", "form.browse": "浏览文件", "form.message": "留言", "form.messagePlaceholder": "请简述您的项目 —— 面积、风格、目标时间...", "form.submit": "发送询盘",
+    "info.title": "直接联系", "info.address": "中国佛山市顺德区马滘大道与禅西大道交叉口东80", "info.hours": "周一至周六 · 09:00 - 18:00 (GMT+8)", "info.terms": "支持的贸易条款",
+    "modal.brand": "YOULIGE 高定系列", "modal.details": "匠心细节", "modal.dimensions": "尺寸与设计", "modal.dimDesc": "为现代生活完美定制比例。", "modal.ours": "我们的产品", "modal.others": "其他产品", "modal.ours1": "优质实木框架", "modal.ours2": "人体工学支撑", "modal.ours3": "防污面料", "modal.others1": "廉价刨花板", "modal.others2": "僵硬靠背", "modal.others3": "面料易起球", "modal.delivery": "全球免费送货。预计送达：", "modal.inStock": "现货，准备发货", "modal.qty": "数量: 1", "modal.addToCart": "加入购物车", "modal.buyNow": "立即购买",
+    "cart.title": "购物车", "cart.subtotal": "小计", "cart.checkout": "去结算", "cart.empty": "您的购物车是空的。", "cart.remove": "移除", "cart.added": "已加入",
+    "footer.copyright": "© 2025 YOULIGE 版权所有。"
+  },
+  en: {
+    "nav.products": "Products", "nav.projects": "Projects", "nav.process": "Process", "nav.contact": "Contact", "nav.quote": "Get Quote",
+    "hero.subtitle": "Bespoke Manufacturing", "hero.title": "Timeless Design for Modern Spaces", "hero.desc": "Discover our curated collection of premium chairs. Crafted with exceptional materials for residential and commercial spaces globally.", "hero.btn": "Explore Collection",
+    "filter.all": "All Products", "filter.dining": "Dining", "filter.lounge": "Lounge", "filter.office": "Office",
+    "sort.featured": "Sort by: Featured", "sort.priceAsc": "Price: Low to High", "sort.priceDesc": "Price: High to Low",
+    "contact.tag": "INQUIRY", "contact.title": "Send Your Floor Plan<br>Get a Quote in 48 Hours", "contact.desc": "Attach your floor plan, CAD files, or sketches. Our team will reply with detailed drawings and CIF/DDP pricing.",
+    "form.name": "Name", "form.email": "Email", "form.country": "Country/Port", "form.type": "Project Type", "form.typePlaceholder": "Select", "form.typeHotel": "Hotel Project", "form.typeRestaurant": "Restaurant", "form.typeResidential": "Residential/Villa",
+    "form.attachment": "Attachment (Plan/CAD)", "form.uploadText": "Click or drag files to upload", "form.browse": "Browse Files", "form.message": "Message", "form.messagePlaceholder": "Briefly describe your project — area, style, target date...", "form.submit": "Send Inquiry",
+    "info.title": "Direct Contact", "info.address": "80 East of the intersection of Majiao Ave and Chanxi Ave, Shunde District, Foshan, Guangdong, China", "info.hours": "Mon-Sat · 09:00 - 18:00 (GMT+8)", "info.terms": "Trade Terms Supported",
+    "modal.brand": "YOULIGE COLLECTION", "modal.details": "Thoughtful Details", "modal.dimensions": "Dimensions & Design", "modal.dimDesc": "Perfectly proportioned for modern living.", "modal.ours": "Our Chair", "modal.others": "Others", "modal.ours1": "Premium solid wood", "modal.ours2": "Ergonomic support", "modal.ours3": "Stain-resistant", "modal.others1": "Particle board", "modal.others2": "Rigid back", "modal.others3": "Fabric pills", "modal.delivery": "Free global shipping. Estimated delivery:", "modal.inStock": "In Stock & Ready to Ship", "modal.qty": "Quantity: 1", "modal.addToCart": "Add to Cart", "modal.buyNow": "Buy It Now",
+    "cart.title": "Shopping Cart", "cart.subtotal": "Subtotal", "cart.checkout": "Checkout", "cart.empty": "Your cart is empty.", "cart.remove": "Remove", "cart.added": "Added",
+    "footer.copyright": "© 2025 YOULIGE. All Rights Reserved."
+  }
+};
+
+/* ============================================================
+   2. 数据层 (商品信息同样支持双语)
+   ============================================================ */
+const chairsData = [
+  { 
+    id: 1, cat: 'dining', 
+    title: { zh: '经典软包实木餐椅', en: 'Classic Upholstered Dining Chair' }, 
+    images: [
+      'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80'
+    ],
+    price: 189.99, origPrice: 220.00, reviews: 456,
+    colors: [{hex:'#8B7355', idx:0}, {hex:'#A9A9A9', idx:1}, {hex:'#2F4F4F', idx:2}],
+    features: { 
+      zh: ['优质实木框架，承重300kg', '高密度海绵坐垫', '高级PU皮混纺面料', '防滑脚垫保护地板'], 
+      en: ['Solid wood frame, 300kg capacity', 'High-density foam cushion', 'Premium PU leather blend', 'Anti-slip floor protectors'] 
+    }
+  },
+  { 
+    id: 2, cat: 'dining', 
+    title: { zh: '现代极简马鞍皮餐椅', en: 'Minimalist Saddle Leather Chair' }, 
+    images: [
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?auto=format&fit=crop&w=800&q=80'
+    ],
+    price: 149.00, origPrice: null, reviews: 107,
+    colors: [{hex:'#D2B48C', idx:0}, {hex:'#000000', idx:1}],
+    features: { 
+      zh: ['流线型人体工学设计', '马鞍皮坐垫耐用易清洁', '碳素钢椅腿超强承重'], 
+      en: ['Ergonomic streamlined design', 'Saddle leather seat, easy to clean', 'Carbon steel legs for strength'] 
+    }
+  },
+  { 
+    id: 3, cat: 'lounge', 
+    title: { zh: '豪华包裹式单人休闲椅', en: 'Luxury Wrap-around Armchair' }, 
+    images: [
+      'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80'
+    ],
+    price: 459.00, origPrice: 550.80, reviews: 116,
+    colors: [{hex:'#F5DEB3', idx:0}, {hex:'#8B4513', idx:1}],
+    features: { 
+      zh: ['360度包裹式靠背极致舒适', '顶奢头层牛皮', '实木内框结构稳固'], 
+      en: ['360-degree wrap-around back', 'Top-grain leather upholstery', 'Solid wood inner frame'] 
+    }
+  },
+  { 
+    id: 4, cat: 'office', 
+    title: { zh: '人体工学网布办公椅', en: 'Ergonomic Mesh Office Chair' }, 
+    images: [
+      'https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80'
+    ],
+    price: 179.99, origPrice: 215.99, reviews: 289,
+    colors: [{hex:'#000000', idx:0}, {hex:'#808080', idx:1}],
+    features: { 
+      zh: ['3D可调头枕与腰托', '高弹透气网布', 'SGS认证安全气杆'], 
+      en: ['3D adjustable headrest', 'Breathable mesh back', 'SGS certified gas lift'] 
+    }
+  }
+];
+
+/* ============================================================
+   3. 核心逻辑与语言切换
+   ============================================================ */
+let currentLang = localStorage.getItem('youlige_lang') || 'zh';
+let cart = [];
+let currentProduct = null;
+let currentFilter = 'all';
+
+// 语言切换主函数
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('youlige_lang', lang); // 记忆用户选择
+  
+  // 1. 切换 DOM 元素的文本
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang][key]) {
+      if (i18n[lang][key].includes('<br>')) {
+        el.innerHTML = i18n[lang][key];
+      } else {
+        el.textContent = i18n[lang][key];
+      }
+    }
+  });
+
+  // 2. 切换 placeholder
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+  });
+
+  // 3. 更新语言按钮样式
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.textContent.toLowerCase().includes(lang === 'zh' ? '中' : 'en')) {
+      btn.classList.add('active');
+    }
+  });
+
+  // 4. 重新渲染商品列表和购物车
+  renderProducts();
+  updateCartUI();
+}
+
+// 渲染商品列表
+function renderProducts() {
+  const grid = document.getElementById('productGridContainer');
+  let filtered = currentFilter === 'all' ? chairsData : chairsData.filter(c => c.cat === currentFilter);
+  
+  // 排序逻辑
+  const sortType = document.getElementById('sortSelect').value;
+  if(sortType === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+  if(sortType === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+
+  grid.innerHTML = filtered.map((c, index) => {
+    const primaryImg = c.images[0];
+    const secondaryImg = c.images.length > 1 ? c.images[1] : primaryImg;
+    const isBest = c.id % 2 === 0;
+    const title = c.title[currentLang];
+
+    let swatches = '<div class="swatches">';
+    c.colors.forEach(color => {
+      swatches += `<span class="swatch" style="background:${color.hex}" onclick="event.stopPropagation(); openModal(${c.id}, ${color.idx})"></span>`;
+    });
+    swatches += '</div>';
+
+    return `
+      <div class="p-card fade-in-up" onclick="openModal(${c.id})" style="transition-delay: ${index * 0.1}s">
+        <div class="p-image-box">
+          ${isBest ? '<span class="badge">Best Seller</span>' : ''}
+          <img src="${primaryImg}" alt="${title}" class="primary" loading="lazy">
+          <img src="${secondaryImg}" alt="${title}" class="secondary" loading="lazy">
+        </div>
+        ${swatches}
+        <div class="rating-row">
+          <div class="stars">★★★★★</div>
+          <span class="rating-num">(${c.reviews})</span>
+        </div>
+        <div class="p-title">${title}</div>
+        <div class="p-price">
+          $${c.price.toFixed(2)}
+          ${c.origPrice ? `<span class="orig-price">$${c.origPrice.toFixed(2)}</span>` : ''}
+        </div>
+        <div class="p-action">
+          <button class="btn-outline" onclick="event.stopPropagation(); addToCart(${c.id})">${i18n[currentLang]['modal.addToCart']}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  observeAnimations();
+}
+
+// 筛选与排序绑定
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderProducts();
+  });
+});
+function sortProducts() { renderProducts(); }
+
+// 详情弹窗
+function openModal(id, colorIdx = 0) {
+  currentProduct = chairsData.find(c => c.id === id);
+  if (!currentProduct) return;
+
+  document.getElementById('mTitle').textContent = currentProduct.title[currentLang];
+  document.getElementById('mPrice').textContent = `$${currentProduct.price.toFixed(2)}`;
+  document.getElementById('buyPrice').textContent = `$${currentProduct.price.toFixed(2)}`;
+  
+  if (currentProduct.origPrice) {
+    document.getElementById('mOrigPrice').textContent = `$${currentProduct.origPrice.toFixed(2)}`;
+    document.getElementById('mOrigPrice').style.display = 'inline-block';
+  } else {
+    document.getElementById('mOrigPrice').style.display = 'none';
+  }
+
+  document.getElementById('mFeatures').innerHTML = currentProduct.features[currentLang].map(f => `<li>${f}</li>`).join('');
+  
+  document.getElementById('mMainImg').src = currentProduct.images[colorIdx] || currentProduct.images[0];
+  let thumbHtml = '';
+  currentProduct.images.forEach((img, idx) => {
+    thumbHtml += `<img src="${img}" onclick="changeModalImg('${img}', this)" class="${idx === colorIdx ? 'active' : ''}" alt="Thumb">`;
+  });
+  document.getElementById('mThumbnails').innerHTML = thumbHtml;
+
+  document.getElementById('productModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function changeModalImg(src, el) {
+  const mainImg = document.getElementById('mMainImg');
+  mainImg.style.opacity = 0;
+  setTimeout(() => {
+    mainImg.src = src;
+    mainImg.style.opacity = 1;
+  }, 150);
+  document.querySelectorAll('#mThumbnails img').forEach(i => i.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// 购物车逻辑
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('show');
+  document.getElementById('cartOverlay').classList.toggle('show');
+}
+
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...chairsData.find(c => c.id === id), qty: 1 });
+  }
+  updateCartUI();
+  
+  const countEl = document.getElementById('cartCount');
+  countEl.style.transform = 'scale(1.4)';
+  setTimeout(() => countEl.style.transform = 'scale(1)', 200);
+}
+
+function addToCartFromModal() {
+  const qty = parseInt(document.getElementById('buyQty').value);
+  const existing = cart.find(item => item.id === currentProduct.id);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({ ...currentProduct, qty });
+  }
+  updateCartUI();
+  closeModal();
+  toggleCart();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  
+  const container = document.getElementById('cartItems');
+  if(cart.length === 0) {
+    container.innerHTML = `<p style="text-align:center; color:#999; padding: 20px 0;">${i18n[currentLang]['cart.empty']}</p>`;
+    document.getElementById('cartTotal').textContent = '$0.00';
+    return;
+  }
+
+  let total = 0;
+  container.innerHTML = cart.map(item => {
+    total += item.price * item.qty;
+    return `
+      <div style="display:flex; gap:16px; margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:20px;">
+        <img src="${item.images[0]}" style="width:70px; height:90px; object-fit:cover; background:#F5F5F5;">
+        <div style="flex:1;">
+          <div style="font-size:14px; font-weight:500; margin-bottom:4px;">${item.title[currentLang]}</div>
+          <div style="font-size:13px; color:#666; margin-bottom:8px;">$${item.price.toFixed(2)} x ${item.qty}</div>
+          <button onclick="removeFromCart(${item.id})" style="font-size:11px; color:#999; text-decoration:underline;">${i18n[currentLang]['cart.remove']}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCartUI();
+}
+
+// 滚动动画
+function observeAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+}
+
+// 初始化
+setLanguage(currentLang);
+</script>
+</body>
+</html>
