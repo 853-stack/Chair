@@ -273,27 +273,40 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .footer { background: #050505; color: #666; padding: 60px 24px 40px; text-align: center; font-size: 13px; border-top: 1px solid var(--dark-border);}
 .footer-logo { font-family: var(--font-serif); font-size: 24px; color: #fff; letter-spacing: 2px; margin-bottom: 20px; }
 
-/* RESPONSIVE */
+/* ============================================================
+   RESPONSIVE (包含移动端图片显示修复)
+   ============================================================ */
 @media (max-width: 1024px) {
   .modal-content { grid-template-columns: 1fr; padding: 40px 20px; gap: 30px; }
   .contact-container { grid-template-columns: 1fr; gap: 60px; }
   .info-side { padding-left: 0; border-left: none; border-top: 1px solid var(--dark-border); padding-top: 40px; }
-  .hero-overlay { background: linear-gradient(90deg, rgba(240,235,225,0.9) 30%, rgba(240,235,225,0) 100%); }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .process-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
   .process-grid::before { display: none; }
 }
+
 @media (max-width: 768px) {
   .header-nav { display: none; }
   .btn-quote { display: none; }
   #desktop-lang { display: none; }
   .mobile-menu-btn { display: block; }
+  
+  /* 移动端产品网格 */
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 10px;}
   .form-row { grid-template-columns: 1fr; }
-  .hero-title { font-size: 38px; }
-  .hero-image { width: 100%; opacity: 0.2; }
+  
+  /* --- 修复首图 Hero 区域被遮挡 --- */
+  .hero-banner { height: auto; min-height: 100vh; padding-bottom: 20px; display: flex; flex-direction: column; background: var(--bg-body); }
+  .hero-image { position: relative; width: 100%; height: 50vh; opacity: 1; object-fit: cover; } /* 取消透明度，让图片正常显示 */
+  .hero-overlay { display: none; } /* 移除遮挡图片的渐变层 */
+  .hero-content { padding: 40px 24px 0; }
+  .hero-title { font-size: 32px; }
   .hero-text-box { margin: 0 auto; text-align: center; }
+
+  /* --- 修复项目案例图片高度塌陷 --- */
   .projects-grid { grid-template-columns: 1fr; }
+  .project-card { min-height: 400px; } /* 增加保底高度，防止手机端图片消失 */
+  
   .process-grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -613,7 +626,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 <!-- Footer -->
 <footer class="footer">
   <div class="footer-logo">YOULIGE</div>
-  <div data-i18n="footer.copyright">© 2025 YOULIGE. All Rights Reserved.</div>
+  <div data-i18n="footer.copyright">© 2026 YOULIGE 版权所有。</div>
 </footer>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -679,7 +692,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   };
 
-  // 保留较长的标题和 MOQ 信息，匹配 B2B 展示需求
   const chairsData = [
     {
       id: 1, cat: 'dining',
@@ -841,7 +853,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (willShow) lockScroll(); else unlockScroll();
   };
 
-  // 核心渲染 B2B 风格产品卡片（无价格，多图图标，两行标题，MOQ）
   window.renderProducts = function() {
     const grid = document.getElementById('productGridContainer');
     let filtered = currentFilter === 'all' ? [...chairsData] : chairsData.filter(c => c.cat === currentFilter);
@@ -1094,6 +1105,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </body>
 </html>
+
 
 
 
